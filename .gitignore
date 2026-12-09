@@ -1,0 +1,31 @@
+# Core ML models and archives
+*.mlmodelc/
+*.mlpackage/
+*.mlmodel
+*.tar
+*.tar.gz
+*.zip
+
+# Compiled binaries and benchmark outputs
+cohere_ane_bench
+bench_out.json
+bench_*.json
+*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# macOS / Editors
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+.vscode/
+.idea/

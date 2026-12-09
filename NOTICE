@@ -1,0 +1,30 @@
+Cohere Transcribe 2.0-Nano Core ML / Apple Neural Engine Conversion
+
+This repository contains a Core ML / Apple Neural Engine (ANE) conversion,
+weight palettization scripts, compile guard, and Swift inference runner
+derived from:
+
+  CohereLabs/cohere-transcribe-2.0-nano
+  https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
+  Copyright (c) Cohere Labs
+  Licensed under the Apache License, Version 2.0
+
+The original model architecture, weights, and tokenizer are created and
+distributed by Cohere Labs under the Apache License, Version 2.0.
+This derivative work converts the original model to Core ML (.mlpackage)
+format and applies grouped k-means weight palettization (6-bit and 4-bit)
+for Apple Silicon Neural Engine execution, under the Apache License,
+Version 2.0.
+
+Modifications from upstream:
+- Fixed 20.0-second encoder input window (2000 mel frames -> 250 encoder
+  frames) with explicit zero-masking across strided Conv2d subsampling and
+  depthwise convolution modules.
+- RMSNorm variance epsilon clamped to >= 1e-6 for FP16 Apple Neural Engine
+  numerical stability.
+- Cross-attention key/value projections fused into the encoder graph so they
+  execute once per clip.
+- Stateless single-step autoregressive decoder graph using static KV-cache
+  concatenation for Apple Neural Engine compatibility.
+- Grouped per-channel k-means weight palettization (group size 16, 6-bit and
+  4-bit) using coremltools.
